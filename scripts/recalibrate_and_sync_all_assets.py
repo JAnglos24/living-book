@@ -198,3 +198,4 @@ update_tags(EN_HTML)
 update_tags(ES_HTML)
 
 print("\n¡Calibración cromática y sincronización completa!")
+
