@@ -62,7 +62,7 @@ def extract_body(content):
 
 def remove_unwanted(content):
     content = re.sub(r'<div class="preview-note">.*?</div>', "", content, flags=re.DOTALL)
-    # Chapter 12 preserves its own colophon as instructed by chapter-12-guia-antigravity.md
+    content = re.sub(r'\s*<section class="colophon">[\s\S]*?</section>\s*', "\n", content)
     return content.strip()
 
 def fix_images(body):
