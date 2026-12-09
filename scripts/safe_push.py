@@ -1,5 +1,6 @@
 import os
 import subprocess
+import sys
 import re
 
 site_dir = r"D:\Proyectos personales\personal branding\living_book_astro"
@@ -21,7 +22,7 @@ if not token:
 subprocess.run(["git", "add", "."], cwd=site_dir, check=True)
 
 # Git commit
-msg = "fix(ebook): synchronize curated color-compliant assets for chapter 10"
+msg = sys.argv[1] if len(sys.argv) > 1 else "feat(ebook): publish chapter 14"
 res = subprocess.run(["git", "commit", "-m", msg], cwd=site_dir, capture_output=True, text=True)
 print(res.stdout)
 
